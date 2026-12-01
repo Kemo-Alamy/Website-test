@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21160f"><title>Glassy OTP V15</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21160f"><title>Glassy OTP V16</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px 14px;font-family:Arial,sans-serif;color:#fff;background:#21150e;overflow-x:hidden}
 button,input{font:inherit}
@@ -31,6 +31,26 @@ h1{font-size:26px;margin:0 0 9px;text-shadow:0 2px 12px #0008}.sub{font-size:13p
 .demo{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.demo button{border:1px solid #ffffff50;border-radius:30px;background:#ffffff24;color:#fff;padding:8px 12px;font-size:11px;cursor:pointer;backdrop-filter:blur(10px)}
 .shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media(max-width:420px){.card{padding:28px 17px 22px}.fields{gap:7px}.digit{height:59px;border-radius:13px}.sub{margin-bottom:25px}}
+
+/* V16 premium polish */
+.room::before{content:"";position:absolute;inset:-18%;pointer-events:none;background:radial-gradient(ellipse at 18% 28%,rgba(255,196,126,.22),transparent 25%),radial-gradient(ellipse at 82% 43%,rgba(255,167,91,.17),transparent 27%),radial-gradient(ellipse at 50% 82%,rgba(255,211,155,.12),transparent 30%);animation:ambientDrift 14s ease-in-out infinite alternate}
+@keyframes ambientDrift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
+.shell{filter:drop-shadow(0 22px 38px rgba(0,0,0,.18))}
+.card{background:linear-gradient(132deg,rgba(255,250,240,.32),rgba(109,77,54,.38) 27%,rgba(35,26,21,.61) 68%,rgba(188,133,83,.27)),rgba(52,38,29,.28);border:1px solid rgba(255,244,225,.72);box-shadow:0 34px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08),0 0 38px rgba(255,190,119,.16),inset 0 1.5px 1px rgba(255,255,255,.62),inset 0 -1px 1px rgba(255,255,255,.19)}
+.card:before{background:linear-gradient(112deg,rgba(255,255,255,.48),transparent 17% 63%,rgba(255,218,172,.12)),linear-gradient(180deg,rgba(255,255,255,.14),transparent 30%,rgba(5,3,2,.22))}
+.card .brand{text-shadow:0 0 16px rgba(255,199,133,.35)}
+.mail{background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),rgba(255,255,255,.08) 66%);box-shadow:0 0 0 8px rgba(255,255,255,.055),0 0 28px rgba(255,224,185,.13),inset 0 1px 1px rgba(255,255,255,.85)}
+.digit{background:linear-gradient(145deg,rgba(255,255,255,.31),rgba(255,255,255,.055) 65%);border-color:rgba(255,246,232,.62);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -10px 18px rgba(0,0,0,.08),0 9px 22px rgba(0,0,0,.25)}
+.digit:focus{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10));box-shadow:0 0 0 3px rgba(255,218,168,.13),0 0 28px rgba(255,202,132,.5),inset 0 1px 2px rgba(255,255,255,.65)}
+.verify{position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(220,176,128,.88),rgba(116,78,51,.94) 55%,rgba(166,115,72,.9))}
+.verify:before{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.27),transparent);animation:buttonSheen 5.5s ease-in-out infinite}
+@keyframes buttonSheen{0%,65%{left:-35%}100%{left:130%}}
+.verify.loading:before,.verify.done:before{display:none}
+.verify.done{background:linear-gradient(105deg,#56f39b,#08a958);box-shadow:0 0 30px rgba(45,239,132,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.success-stage.show .tile{box-shadow:0 0 18px #8dffc0,0 0 48px rgba(25,232,117,.78),0 0 85px rgba(25,232,117,.22),inset 0 2px 10px #fff}
+@media(max-width:420px){.card{backdrop-filter:blur(29px) saturate(165%);-webkit-backdrop-filter:blur(29px) saturate(165%)}}
+@media(prefers-reduced-motion:reduce){.room::before,.verify:before{animation:none}}
+
 </style></head>
 <body>
 <div class="room" aria-hidden="true"><div class="shelves"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="books"><i></i><i></i><i></i></div><div class="plant"><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="pot"></span></div><div class="monitor"></div><div class="desk"></div><div class="mug"></div></div>
