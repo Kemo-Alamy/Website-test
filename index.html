@@ -1,82 +1,25 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21160f"><title>Glassy OTP V16</title>
-<style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px 14px;font-family:Arial,sans-serif;color:#fff;background:#21150e;overflow-x:hidden}
-button,input{font:inherit}
-.room{position:fixed;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#d6a36b55,transparent 42%),linear-gradient(180deg,#2d1c12,#765237 55%,#24170f)}
-.shelves{position:absolute;top:7%;left:0;right:0;height:46%;background:linear-gradient(90deg,transparent 0 14%,#24160e 14% 15.5%,transparent 15.5% 48%,#24160e 48% 49.5%,transparent 49.5% 85%,#24160e 85% 86.5%,transparent 86.5%),linear-gradient(180deg,transparent 0 5%,#2b190f 5% 8%,#e4a45e 8% 8.7%,#20140d 8.7% 11%,transparent 11% 48%,#2b190f 48% 52%,#e4a45e 52% 52.7%,#20140d 52.7% 56%,transparent 56% 94%,#2b190f 94% 98%,#d99c58 98%)}
-.glow{position:absolute;left:0;right:0;height:2px;background:#ffd092;box-shadow:0 0 20px 6px #f4ad5b88}.g1{top:15%}.g2{top:32%}.g3{top:58%}
-.books{position:absolute;left:4%;top:19%;display:flex;gap:5px;align-items:end}.books i{width:12px;height:65px;background:linear-gradient(90deg,#705038,#d0b18b,#49301d)}.books i:nth-child(2){height:82px}.books i:nth-child(3){height:57px}
-.plant{position:absolute;left:4%;top:34%;width:90px;height:130px}.pot{position:absolute;bottom:0;left:20px;width:53px;height:49px;border-radius:5px 5px 15px 15px;background:linear-gradient(90deg,#71482c,#d1a16d,#57351f)}.leaf{position:absolute;width:29px;height:58px;background:linear-gradient(135deg,#a4b76a,#304b24);border-radius:100% 0 100% 0}.l1{left:34px;top:0;transform:rotate(-12deg)}.l2{left:8px;top:31px;transform:rotate(-48deg)}.l3{left:53px;top:35px;transform:rotate(35deg)}
-.monitor{position:absolute;right:7%;top:25%;width:34%;height:36%;border:9px solid #201b17;border-bottom-width:14px;border-radius:8px;background:radial-gradient(ellipse,#493d30,#111416 72%);box-shadow:0 0 0 2px #98724b,0 18px 35px #0009}.monitor:after{content:"KEMO\\A DEVELOPER";white-space:pre;position:absolute;inset:0;display:grid;place-content:center;text-align:center;letter-spacing:3px;line-height:2;color:#dfb273;font-weight:bold;text-shadow:0 0 15px #e4a34e}
-.desk{position:absolute;bottom:0;left:0;right:0;height:18%;background:linear-gradient(180deg,#c08a59 0 5%,#553720 7% 16%,#281a12 18% 30%,#815535 32%,#21150e 100%);box-shadow:0 -10px 30px #0008}.mug{position:absolute;right:7%;bottom:12%;width:48px;height:58px;border-radius:5px 5px 14px 14px;background:linear-gradient(90deg,#171514,#594536,#171514)}
-.room:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse,transparent 35%,#0b0705aa 100%)}
-.shell{position:relative;z-index:2;width:min(100%,445px)}
-.card{position:relative;overflow:hidden;text-align:center;padding:32px 26px 24px;border-radius:29px;background:linear-gradient(135deg,rgba(255,245,230,.29),rgba(82,55,37,.48) 36%,rgba(28,20,15,.61) 75%,rgba(162,108,64,.32));border:1px solid #fff9;backdrop-filter:blur(25px) saturate(155%);-webkit-backdrop-filter:blur(25px) saturate(155%);box-shadow:0 30px 90px #080503bb,inset 0 1px 1px #fff9,inset 0 -1px 1px #fff5,0 0 35px #f3b66b22}
-.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,#ffffff40,transparent 20% 75%,#ffd49a25)}
-.card:after{content:"";position:absolute;top:0;left:8%;right:8%;height:1px;background:#fff;box-shadow:0 0 16px #fff}
-.mail{width:62px;height:62px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;border:1px solid #fff9;background:linear-gradient(145deg,#ffffff42,#ffffff0c);box-shadow:0 0 0 8px #ffffff0b,0 10px 25px #0006,inset 0 1px #fff}
-.mail svg{width:28px;stroke:#fff;fill:none;stroke-width:1.8}.brand{font-size:10px;letter-spacing:4px;font-weight:800;color:#f1c994;margin-bottom:15px}
-h1{font-size:26px;margin:0 0 9px;text-shadow:0 2px 12px #0008}.sub{font-size:13px;line-height:1.65;color:#f5e8d9dc;margin:0 auto 29px}
-.fields{display:flex;justify-content:center;gap:10px;margin:0 auto 32px;max-width:330px}
-.digit{width:clamp(53px,14vw,67px);height:66px;min-width:0;border:1px solid #ffffff85;border-radius:15px;background:linear-gradient(145deg,#ffffff38,#ffffff0c);color:#fff;text-align:center;font-size:27px;font-weight:bold;outline:none;box-shadow:inset 0 1px 2px #fff4,0 8px 18px #0004;transition:.25s}
-.digit:focus{border-color:#ffe2b3;box-shadow:0 0 0 2px #f5d6a533,0 0 23px #ffd18b99,inset 0 0 15px #fff3;transform:translateY(-3px)}.digit.filled{border-color:#f5d8b0cc}.digit.green{border-color:#79ffb0;background:#10b95b30;box-shadow:0 0 18px #3dff91aa,inset 0 0 15px #22e77a33}
-.verify{width:100%;height:50px;border:1px solid #f8dbb177;border-radius:14px;color:white;font-weight:bold;font-size:14px;cursor:pointer;background:linear-gradient(100deg,#c29161dd,#744d30e8);box-shadow:inset 0 1px #fff9,0 8px 22px #0005;transition:.3s}.verify.loading{background:linear-gradient(100deg,#496f4f,#254a32);border-color:#7dffad;box-shadow:0 0 24px #39e98266}.verify.done{background:linear-gradient(100deg,#42e88d,#0aaa5a);border-color:#a7ffd0;box-shadow:0 0 28px #29e98199}
-.resend{font-size:11px;color:#f1e1d0bd;margin-top:16px}.resend strong{color:#9affbc}.error{height:17px;margin:-23px 0 7px;color:#ffaaa2;font-size:12px}
-.success-stage{height:0;opacity:0;overflow:hidden;display:flex;justify-content:center;align-items:center;transition:height .4s,opacity .4s}.success-stage.show{height:130px;opacity:1}
-.tile{width:86px;height:86px;border-radius:22px;display:grid;place-items:center;background:linear-gradient(145deg,#8affc2,#0ba85a 76%);border:2px solid #c1ffda;box-shadow:0 0 15px #5bffa3,0 0 38px #19e875aa,inset 0 2px 8px #fff9;transform:scale(.1) rotate(-18deg);opacity:0;position:relative}.success-stage.show .tile{animation:pop .68s .08s cubic-bezier(.2,.9,.2,1) forwards}.tile:before{content:"";position:absolute;inset:-9px;border:1px solid #8cffb7;border-radius:27px;opacity:0}.success-stage.show .tile:before{animation:ring .8s .6s ease-out}.tile svg{width:56px;height:56px;fill:none;stroke:white;stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:90;stroke-dashoffset:90}.success-stage.show svg{animation:check .5s .55s ease forwards}
-@keyframes pop{65%{transform:scale(1.13) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}@keyframes check{to{stroke-dashoffset:0}}@keyframes ring{0%{transform:scale(.65);opacity:.9}100%{transform:scale(1.6);opacity:0}}
-.verified{font-size:23px;color:#8cffb4;margin:0 0 8px;opacity:0;transform:translateY(8px)}.copy{font-size:13px;color:#f5eadf;margin:0 0 19px;opacity:0;transform:translateY(8px)}.card.success .verified{animation:fade .45s 1s forwards}.card.success .copy{animation:fade .45s 1.13s forwards}
-.dashboard{width:100%;border:1px solid #fff8;border-radius:30px;padding:12px;color:#fff;background:#ffffff20;font-weight:bold;opacity:0;cursor:pointer}.card.success .dashboard{animation:fade .45s 1.28s forwards}@keyframes fade{to{opacity:1;transform:translateY(0)}}
-.demo{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.demo button{border:1px solid #ffffff50;border-radius:30px;background:#ffffff24;color:#fff;padding:8px 12px;font-size:11px;cursor:pointer;backdrop-filter:blur(10px)}
-.shake{animation:shake .35s}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
-@media(max-width:420px){.card{padding:28px 17px 22px}.fields{gap:7px}.digit{height:59px;border-radius:13px}.sub{margin-bottom:25px}}
+HTML
+<!-- REAL SPACE VIDEO BACKGROUND -->
+<div class="space-background">
+  <video autoplay muted loop playsinline>
+    <source
+      src="https://svs.gsfc.nasa.gov/vis/a000000/a003900/a003939/LDCM_Orbits_NoDay_1080p30_3.mp4"
+      type="video/mp4">
+  </video>
 
-/* V16 premium polish */
-.room::before{content:"";position:absolute;inset:-18%;pointer-events:none;background:radial-gradient(ellipse at 18% 28%,rgba(255,196,126,.22),transparent 25%),radial-gradient(ellipse at 82% 43%,rgba(255,167,91,.17),transparent 27%),radial-gradient(ellipse at 50% 82%,rgba(255,211,155,.12),transparent 30%);animation:ambientDrift 14s ease-in-out infinite alternate}
-@keyframes ambientDrift{0%{transform:translate3d(-1.5%,0,0) scale(1)}100%{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
-.shell{filter:drop-shadow(0 22px 38px rgba(0,0,0,.18))}
-.card{background:linear-gradient(132deg,rgba(255,250,240,.32),rgba(109,77,54,.38) 27%,rgba(35,26,21,.61) 68%,rgba(188,133,83,.27)),rgba(52,38,29,.28);border:1px solid rgba(255,244,225,.72);box-shadow:0 34px 100px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08),0 0 38px rgba(255,190,119,.16),inset 0 1.5px 1px rgba(255,255,255,.62),inset 0 -1px 1px rgba(255,255,255,.19)}
-.card:before{background:linear-gradient(112deg,rgba(255,255,255,.48),transparent 17% 63%,rgba(255,218,172,.12)),linear-gradient(180deg,rgba(255,255,255,.14),transparent 30%,rgba(5,3,2,.22))}
-.card .brand{text-shadow:0 0 16px rgba(255,199,133,.35)}
-.mail{background:radial-gradient(circle at 32% 22%,rgba(255,255,255,.55),rgba(255,255,255,.08) 66%);box-shadow:0 0 0 8px rgba(255,255,255,.055),0 0 28px rgba(255,224,185,.13),inset 0 1px 1px rgba(255,255,255,.85)}
-.digit{background:linear-gradient(145deg,rgba(255,255,255,.31),rgba(255,255,255,.055) 65%);border-color:rgba(255,246,232,.62);box-shadow:inset 0 1px 1px rgba(255,255,255,.38),inset 0 -10px 18px rgba(0,0,0,.08),0 9px 22px rgba(0,0,0,.25)}
-.digit:focus{background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10));box-shadow:0 0 0 3px rgba(255,218,168,.13),0 0 28px rgba(255,202,132,.5),inset 0 1px 2px rgba(255,255,255,.65)}
-.verify{position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(220,176,128,.88),rgba(116,78,51,.94) 55%,rgba(166,115,72,.9))}
-.verify:before{content:"";position:absolute;top:-80%;left:-35%;width:24%;height:260%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.27),transparent);animation:buttonSheen 5.5s ease-in-out infinite}
-@keyframes buttonSheen{0%,65%{left:-35%}100%{left:130%}}
-.verify.loading:before,.verify.done:before{display:none}
-.verify.done{background:linear-gradient(105deg,#56f39b,#08a958);box-shadow:0 0 30px rgba(45,239,132,.45),inset 0 1px 1px rgba(255,255,255,.6)}
-.success-stage.show .tile{box-shadow:0 0 18px #8dffc0,0 0 48px rgba(25,232,117,.78),0 0 85px rgba(25,232,117,.22),inset 0 2px 10px #fff}
-@media(max-width:420px){.card{backdrop-filter:blur(29px) saturate(165%);-webkit-backdrop-filter:blur(29px) saturate(165%)}}
-@media(prefers-reduced-motion:reduce){.room::before,.verify:before{animation:none}}
+  <div class="space-overlay"></div>
 
-</style></head>
-<body>
-<div class="room" aria-hidden="true"><div class="shelves"></div><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="books"><i></i><i></i><i></i></div><div class="plant"><span class="leaf l1"></span><span class="leaf l2"></span><span class="leaf l3"></span><span class="pot"></span></div><div class="monitor"></div><div class="desk"></div><div class="mug"></div></div>
-<main class="shell"><section class="card" id="card">
-<div class="mail"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="m4 8 8 6 8-6"/><circle cx="19" cy="5" r="2.3" fill="#ff796f" stroke="#ffb4a9"/></svg></div>
-<div class="brand">KEMO DEVELOPER</div><h1>Check your inbox</h1><p class="sub">Enter the 4-digit code we sent<br>to your email address</p>
-<div class="fields" id="fields"><input class="digit" maxlength="1" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1"><input class="digit" maxlength="1" inputmode="numeric" aria-label="Digit 2"><input class="digit" maxlength="1" inputmode="numeric" aria-label="Digit 3"><input class="digit" maxlength="1" inputmode="numeric" aria-label="Digit 4"></div>
-<div class="success-stage" id="stage"><div class="tile"><svg viewBox="0 0 60 60"><path d="M10 31 L24 44 L51 15"/></svg></div></div>
-<div class="error" id="error" aria-live="polite"></div><button class="verify" id="verify">Verify code</button><h2 class="verified">Verified!</h2><p class="copy">Your email has been successfully verified</p><button class="dashboard" id="dashboard">⌂ &nbsp; Go to Dashboard &nbsp; ›</button>
-<div class="resend" id="resend">Didn't get a code? &nbsp; ◷ Resend in <strong id="timer">0:25</strong></div></section>
-<div class="demo"><button id="fill">Demo code 2468</button><button id="wrong">Try wrong</button><button id="replay">Replay animation</button></div></main>
-<script>
-(()=>{
-const $=id=>document.getElementById(id),card=$("card"),fields=$("fields"),inputs=[...document.querySelectorAll(".digit")],verify=$("verify"),error=$("error"),stage=$("stage"),resend=$("resend");
-let busy=false,success=false,seconds=25;
-function reset(){busy=false;success=false;card.classList.remove("success","shake");fields.style.display="flex";fields.style.opacity="1";fields.style.transform="scale(1)";stage.classList.remove("show");stage.style.display="none";inputs.forEach(i=>{i.value="";i.disabled=false;i.className="digit"});verify.disabled=false;verify.className="verify";verify.textContent="Verify code";error.textContent="";resend.style.display="block"}
-function fill(code){reset();[...code].forEach((n,i)=>{inputs[i].value=n;inputs[i].classList.add("filled")})}
-function showError(msg){error.textContent=msg;card.classList.remove("shake");void card.offsetWidth;card.classList.add("shake");inputs.forEach(i=>i.classList.add("error"));setTimeout(()=>inputs.forEach(i=>i.classList.remove("error")),700)}
-inputs.forEach((input,index)=>{input.addEventListener("input",()=>{input.value=input.value.replace(/\D/g,"").slice(-1);input.classList.toggle("filled",!!input.value);error.textContent="";if(input.value&&index<inputs.length-1)inputs[index+1].focus()});input.addEventListener("keydown",e=>{if(e.key==="Backspace"&&!input.value&&index>0)inputs[index-1].focus()});input.addEventListener("paste",e=>{e.preventDefault();let v=(e.clipboardData||window.clipboardData).getData("text").replace(/\D/g,"").slice(0,4);[...v].forEach((n,i)=>{inputs[i].value=n;inputs[i].classList.add("filled")});inputs[Math.min(v.length,3)].focus()})});
-function run(){if(busy)return;if(success){reset();return}let code=inputs.map(i=>i.value).join("");if(code.length!==4)return showError("Please enter all 4 digits.");if(code!=="2468")return showError("Incorrect code. Please try again.");busy=true;error.textContent="";verify.disabled=true;verify.classList.add("loading");verify.textContent="◌  Verifying...";inputs.forEach(i=>{i.disabled=true;i.classList.add("green")});
-/* No X and no crossing lines: a soft green highlight travels sequentially from one box to the next. */
-inputs.forEach((input,index)=>setTimeout(()=>input.animate([{boxShadow:"0 0 0 #48ff9800"},{boxShadow:"0 0 28px #48ff98",borderColor:"#72ffac"},{boxShadow:"0 0 13px #48ff9888",borderColor:"#72ffac"}],{duration:620,easing:"ease-in-out"}),index*190));
-setTimeout(()=>{fields.style.transition="opacity .45s,transform .5s";fields.style.opacity="0";fields.style.transform="translateY(-9px) scale(.82)"},1050);
-setTimeout(()=>{fields.style.display="none";stage.style.display="flex";requestAnimationFrame(()=>stage.classList.add("show"))},1510);
-setTimeout(()=>{busy=false;success=true;card.classList.add("success");verify.disabled=false;verify.classList.remove("loading");verify.classList.add("done");verify.textContent="✓ Verified";resend.textContent="Your email has been successfully verified"},2200)}
-verify.addEventListener("click",run);$("fill").onclick=()=>fill("2468");$("wrong").onclick=()=>{fill("1357");run()};$("replay").onclick=()=>{fill("2468");setTimeout(run,250)};$("dashboard").onclick=()=>alert("Demo button — connect this to your dashboard.");
-setInterval(()=>{if(success)return;seconds=seconds>0?seconds-1:25;$("timer").textContent="0:"+String(seconds).padStart(2,"0")},1000);inputs[0].focus();
-})();
-</script></body></html>
+  <div class="brand-animation">
+    <div class="kemo-word">
+      <span>K</span><span>E</span><span>M</span><span>O</span>
+    </div>
+
+    <div class="developer-word">
+      <span>D</span><span>E</span><span>V</span>
+      <span>E</span><span>L</span><span>O</span>
+      <span>P</span><span>E</span><span>R</span>
+    </div>
+
+    <div class="brand-caption">BEYOND THE DIGITAL UNIVERSE</div>
+  </div>
+</div>
